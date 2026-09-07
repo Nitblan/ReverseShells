@@ -1,3 +1,21 @@
+Tratamientos 
+
+
+
+script /dev/null -c bash
+
+ctrl z 
+
+stty raw -echo; fg 
+
+reset xterm 
+
+stty rows 44 columns 184 
+
+EXPORT TERM=xterm
+
+---
+
 Atacante:
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
